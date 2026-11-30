@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>Northstar · Product Portfolio</title>
+<style>
+:root{
+ --canvas:#0d1117;--surface:#111821;--surface-2:#151e29;--surface-3:#1b2633;
+ --surface-glass:rgba(22,31,43,.78);--line:#283544;--line-strong:#3b5065;
+ --text:#e6edf3;--muted:#8b9aaa;--subtle:#637386;--blue:#3b9bff;--blue-2:#1677e8;
+ --cyan:#58d5ed;--green:#3fb982;--amber:#e8ae56;--red:#ef6a78;--violet:#a78bfa;
+ --pink:#e879b0;--shadow:0 16px 42px rgba(0,0,0,.28);--radius:13px;
+ --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 72% -18%,rgba(31,111,235,.13),transparent 38%),var(--canvas);color:var(--text);font-family:var(--font);font-size:13px;line-height:1.45}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+.app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
+.sidebar{height:100vh;position:sticky;top:0;border-right:1px solid var(--line);background:rgba(13,17,23,.94);backdrop-filter:blur(18px);display:flex;flex-direction:column;padding:17px 13px;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px;font-weight:750;letter-spacing:.08em;font-size:12px}
+.brand-mark{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#172d47,#0d1827);border:1px solid #275a91;box-shadow:0 0 20px #1677e833;color:#69b8ff;font-size:17px}
+.workspace-label,.nav-label{font-size:9px;letter-spacing:.14em;color:var(--subtle);font-weight:750;padding:11px 10px 7px}
+.nav{display:grid;gap:3px}.nav button{border:1px solid transparent;background:transparent;text-align:left;display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:#9ba9b8;transition:.18s ease;font-size:12px}
+.nav button:hover{background:#17212d;color:var(--text);border-color:#2a3c50}
+.nav button.active{color:#eaf5ff;background:linear-gradient(100deg,#12365c88,#172536);border-color:#2766a2;box-shadow:inset 2px 0 #4aa8ff,0 0 18px #1685ff12}
+.ico{width:17px;text-align:center;color:#8297ad;font-size:15px}.nav button.active .ico{color:#65b5ff}
+.side-bottom{margin-top:auto}.workspace-card{border:1px solid var(--line);background:linear-gradient(145deg,#172230,#101720);padding:11px;border-radius:10px;margin-top:12px}
+.avatar{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#2764a2,#7a4b91);font-size:10px;font-weight:800;color:white;flex:none}
+.user-row{display:flex;align-items:center;gap:9px}.user-meta{display:grid;gap:1px}.user-meta b{font-size:11px}.user-meta small{color:var(--muted);font-size:10px}
+.main{min-width:0}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 27px;border-bottom:1px solid var(--line);background:rgba(13,17,23,.75);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
+.crumb{color:var(--muted);font-size:11px}.crumb strong{color:var(--text);font-weight:650}
+.top-actions{display:flex;align-items:center;gap:9px}.search-trigger{width:min(310px,30vw);display:flex;justify-content:space-between;align-items:center;background:#111923;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#8192a5;text-align:left;font-size:11px}
+kbd{font-family:ui-monospace,monospace;border:1px solid #3a4858;border-radius:4px;padding:1px 5px;color:#a9b6c5;background:#17212d;font-size:9px}
+.icon-btn,.hamburger{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:#121b25;color:#a9b9c9}
+.icon-btn:hover,.hamburger:hover{border-color:#3c82c2;color:white;box-shadow:0 0 13px #1685ff25}
+.hamburger{display:none}
+.content{max-width:1600px;margin:auto;padding:26px 28px 60px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.eyebrow{font-size:9px;letter-spacing:.15em;color:#6f91b3;font-weight:750;text-transform:uppercase;margin-bottom:6px}
+h1{font-size:22px;letter-spacing:-.035em;margin:0 0 5px;font-weight:700}h2{font-size:14px;margin:0;font-weight:680}h3{font-size:12px;margin:0;font-weight:650}
+.sub{color:var(--muted);font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line-strong);border-radius:8px;padding:8px 12px;background:#17212c;color:#dce8f4;font-size:11px;font-weight:650;transition:.18s}
+.btn:hover{border-color:#478ed0;box-shadow:0 0 16px #1685ff1f;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#1677e8,#258de9);border-color:#4da4ff;color:white;box-shadow:0 5px 18px #1677e82a}
+.btn.ghost{background:transparent}.btn.danger{color:#ff9aa3;border-color:#7c3842}
+.grid{display:grid;gap:13px}.metrics{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:15px}
+.panel{min-width:0;background:linear-gradient(155deg,rgba(21,30,41,.96),rgba(16,23,32,.97));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 18px #00000012;transition:border-color .2s,box-shadow .2s,transform .2s}
+.panel:hover{border-color:#344b63}.panel.focused,.panel:focus-within{border:2px solid var(--blue);box-shadow:0 0 0 1px #3b9bff25,0 0 22px #1685ff1c}
+.metric{padding:14px 15px;position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-42px;top:-48px;background:var(--glow,#1677e8);filter:blur(40px);opacity:.18}
+.metric-label{color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.metric-value{font-size:25px;letter-spacing:-.04em;font-weight:720;margin:7px 0 2px}.metric-foot{font-size:10px;color:var(--muted)}.positive{color:var(--green)}.warning{color:var(--amber)}.negative{color:var(--red)}
+.cols-main{grid-template-columns:minmax(0,1.8fr) minmax(280px,.9fr);align-items:start}
+.panel-head{padding:14px 15px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #222e3a}.panel-body{padding:12px 14px}
+.link{border:0;background:none;color:#67b5ff;font-size:10px;font-weight:650;padding:4px}.link:hover{color:#a8d7ff}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:560px}.table th{text-align:left;color:#718297;font-size:9px;letter-spacing:.09em;font-weight:750;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}.table td{padding:11px 12px;border-bottom:1px solid #202b37;font-size:11px;white-space:nowrap}.table tr:last-child td{border-bottom:0}.table tbody tr{cursor:pointer;transition:.15s}.table tbody tr:hover{background:#1a2837}
+.product-cell{display:flex;align-items:center;gap:9px}.product-icon{width:28px;height:28px;border:1px solid #31485f;background:#17283a;border-radius:8px;display:grid;place-items:center;color:#7fc1ff;font-weight:800}.product-cell b{display:block;font-size:11px}.product-cell small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.status{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:30px;background:#1c2a36;border:1px solid #33485c;color:#b9c9d9;font-size:9px;font-weight:650}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.status.good{color:#62d3a0;background:#153127;border-color:#24563f}.status.warn{color:#f1c16d;background:#342a1b;border-color:#5c4728}.status.risk{color:#f18b97;background:#351f28;border-color:#63313b}.status.info{color:#78bdff;background:#172c42;border-color:#294e70}.status.purple{color:#c0a9ff;background:#2a2340;border-color:#51416e}
+.progress{width:86px;height:5px;background:#263342;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#247ee0,#63baff)}
+.attention-list,.activity-list,.idea-list{display:grid;gap:8px}.attention-item,.activity-item,.idea-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#121c27;border:1px solid #263444;border-radius:9px}.attention-item:hover,.idea-item:hover{border-color:#3d6488}.item-copy{min-width:0}.item-copy b{font-size:10px;display:block;margin-bottom:3px}.item-copy small{font-size:9px;color:var(--muted)}
+.split-two{grid-template-columns:1fr 1fr;margin-top:14px}.idea-item{padding:9px}.activity-item{padding:8px}.activity-dot{width:7px;height:7px;background:var(--blue);border-radius:50%;box-shadow:0 0 10px #3b9bff66;flex:none}
+.view{display:none}.view.active{display:block;animation:fadeIn .2s ease}@keyframes fadeIn{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.field,select,textarea{width:100%;background:#0e151e;border:1px solid #2d3d4e;border-radius:8px;color:var(--text);padding:9px 10px;outline:none;font-size:11px}.field:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1685ff22}.field::placeholder,textarea::placeholder{color:#617184}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-group{display:grid;gap:5px}.form-group label{font-size:10px;color:#a9b7c6;font-weight:650}.full{grid-column:1/-1}
+.cards-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product-card{padding:15px;cursor:pointer}.product-card:hover{transform:translateY(-2px);border-color:#3d76a8;box-shadow:0 10px 25px #0003}.product-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.product-title{display:flex;gap:10px;align-items:center}.product-title b{font-size:12px}.product-card p{color:var(--muted);font-size:10px;min-height:30px}.product-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin:12px 0 7px}
+.idea-capture{display:flex;gap:8px;margin-bottom:14px}.idea-capture input{flex:1}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #34475a;border-radius:10px}
+.progress-line{height:6px;border-radius:8px;background:#263443;overflow:hidden}.progress-line span{display:block;height:100%;background:linear-gradient(90deg,#1879e4,#63c5ec)}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:10px;overflow:auto;padding-bottom:5px}.kanban-col{background:#111a24;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:260px}.kanban-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:10px;font-weight:700}.task{background:#192431;border:1px solid #2b3a4b;border-radius:8px;padding:10px;margin-bottom:7px}.task b{font-size:10px;display:block;margin-bottom:6px}.task small{color:var(--muted);font-size:9px}
+.people-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #263342}.people-row:last-child{border:0}
+.toggle{appearance:none;width:34px;height:19px;border-radius:20px;background:#344353;position:relative;cursor:pointer;transition:.2s;vertical-align:middle}.toggle:before{content:"";position:absolute;width:13px;height:13px;left:3px;top:3px;background:#c5d1dd;border-radius:50%;transition:.2s}.toggle:checked{background:#1677e8}.toggle:checked:before{left:18px;background:white}
+.modal-backdrop{position:fixed;inset:0;background:#03070dcc;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#182431,#0f1721);border:1px solid #3a526b;border-radius:15px;box-shadow:0 24px 80px #0009,0 0 35px #1685ff15}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}.modal-body{padding:17px 18px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:13px 18px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:20px;right:20px;z-index:150;background:#172b3d;border:1px solid #3a77a8;border-radius:9px;padding:10px 14px;box-shadow:var(--shadow);display:none;font-size:11px}.toast.show{display:block;animation:fadeIn .18s}
+.command{position:fixed;inset:0;background:#03070dcc;backdrop-filter:blur(8px);z-index:120;display:none;align-items:flex-start;justify-content:center;padding:14vh 16px}.command.open{display:flex}.command-box{width:min(560px,100%);background:#111b27;border:1px solid #426b91;border-radius:12px;box-shadow:0 20px 70px #0009;overflow:hidden}.command-box input{width:100%;padding:16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:white;outline:0}.command-items{padding:7px;display:grid;gap:3px}.command-items button{text-align:left;border:0;background:transparent;padding:10px;border-radius:7px;color:#c5d2df;font-size:11px}.command-items button:hover{background:#1b2b3c}
+.mobile-overlay{display:none}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(3,1fr)}.cols-main{grid-template-columns:1fr}.cards-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-270px;width:244px;transition:left .22s ease;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:25}.hamburger{display:grid}.topbar{padding:0 14px;height:54px}.search-trigger{width:auto;min-width:38px;padding:7px}.search-trigger span{display:none}.content{padding:20px 14px 44px}.page-head{display:block}.page-head .actions{margin-top:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:11px}.metric-value{font-size:22px}.split-two,.cards-2,.cards-3{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.full{grid-column:auto}.idea-capture{flex-direction:column}.top-actions{gap:6px}.crumb{font-size:10px}.hide-mobile{display:none}}
+@media(min-width:761px) and (max-width:1250px){.app{grid-template-columns:210px minmax(0,1fr)}.sidebar{width:210px}.content{padding:22px 18px}.metrics{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">✦</div><span>NORTHSTAR <span style="color:#6baeff">/ PPMS</span></span></div>
+ <div class="workspace-label">WORKSPACE</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="overview"><span class="ico">⌂</span>Overview</button>
+  <button data-view="portfolio"><span class="ico">◈</span>Portfolio</button>
+  <button data-view="ideas"><span class="ico">✧</span>Idea inbox</button>
+  <button data-view="products"><span class="ico">▣</span>Products</button>
+  <button data-view="roadmaps"><span class="ico">◫</span>Roadmaps</button>
+  <button data-view="work"><span class="ico">☷</span>Work board</button>\n  <button data-view="discussions"><span class="ico">◌</span>Discussions</button>
+  <button data-view="people"><span class="ico">♙</span>People & teams</button>
+  <button data-view="finance"><span class="ico">◷</span>Finance</button>
+  <button data-view="decisions"><span class="ico">◇</span>Decisions</button>
+  <button data-view="risks"><span class="ico">⚑</span>Risks</button>
+  <button data-view="activity"><span class="ico">⌁</span>Activity log</button>
+  <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+ </nav>
+ <div class="side-bottom">
+  <div class="workspace-label">CURRENT WORKSPACE</div>
+  <div class="workspace-card"><div class="user-row"><div class="avatar">CA</div><div class="user-meta"><b>Celestial Arc</b><small>Founder workspace</small></div></div></div>
+  <div style="font-size:9px;color:#66788b;padding:12px 8px 0">LOCAL MODE · DATA STAYS IN THIS BROWSER</div>
+ </div>
+</aside>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px"><button class="hamburger" id="hamburger">☰</button><div class="crumb">Workspace <span style="color:#526477">/</span> <strong id="crumb">Overview</strong></div></div>
+  <div class="top-actions">
+   <button class="search-trigger" id="openCommand"><span>⌕ &nbsp;Search or jump to…</span><kbd>Ctrl K</kbd></button>
+   <button class="icon-btn" id="exportBtn" title="Export data">⇩</button>
+   <button class="icon-btn" id="importBtn" title="Import data">⇧</button>
+   <div class="avatar">CA</div>
+  </div>
+ </header>
+ <div class="content">
+  <section class="view active" id="view-overview">
+   <div class="page-head"><div><div class="eyebrow">Portfolio command centre</div><h1>Good afternoon, Celestial.</h1><div class="sub">A clear view of your ideas, products, people and the decisions that need you.</div></div><div class="actions"><button class="btn" data-action="new-product">＋ New product</button><button class="btn primary" data-action="new-idea">✧ Capture an idea</button></div></div>
+   <div class="grid metrics" id="metrics"></div>
+   <div class="grid cols-main">
+    <div class="panel"><div class="panel-head"><div><h2>Portfolio health</h2><div class="sub">Progress across active product initiatives</div></div><button class="link" data-goto="portfolio">View portfolio →</button></div><div class="table-wrap" id="portfolioTable"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Needs your attention</h2><div class="sub">Items waiting for founder input</div></div><span class="status warn" id="attentionCount">0 pending</span></div><div class="panel-body attention-list" id="attentionList"></div></div>
+   </div>
+   <div class="grid split-two">
+    <div class="panel"><div class="panel-head"><h2>Recently captured ideas</h2><button class="link" data-goto="ideas">Open inbox →</button></div><div class="panel-body idea-list" id="recentIdeas"></div></div>
+    <div class="panel"><div class="panel-head"><h2>Latest activity</h2><button class="link" data-goto="activity">Full log →</button></div><div class="panel-body activity-list" id="recentActivity"></div></div>
+   </div>
+  </section>
+  <section class="view" id="view-portfolio"><div class="page-head"><div><div class="eyebrow">Portfolio registry</div><h1>Portfolio</h1><div class="sub">One source of truth for every product, venture and experiment.</div></div><div class="actions"><button class="btn primary" data-action="new-product">＋ Add product</button></div></div><div class="grid metrics" id="portfolioMetrics"></div><div class="panel"><div class="panel-head"><h2>All initiatives</h2><div class="filters"><input class="field" id="productFilter" placeholder="Filter products…" style="width:180px"><select id="stageFilter" style="width:145px"><option value="">All stages</option><option>Idea</option><option>Discovery</option><option>Definition</option><option>Design</option><option>Prototype</option><option>Development</option><option>Live</option><option>Paused</option></select></div></div><div class="table-wrap" id="allProducts"></div></div></section>
+  <section class="view" id="view-ideas"><div class="page-head"><div><div class="eyebrow">Capture without friction</div><h1>Idea inbox</h1><div class="sub">Catch ideas before they disappear. Organize and evaluate them when you're ready.</div></div><div class="actions"><button class="btn primary" data-action="new-idea">＋ Capture idea</button></div></div><div class="panel" style="padding:14px;margin-bottom:14px"><div class="idea-capture"><input class="field" id="quickIdea" placeholder="What's the idea? Capture the thought in one sentence…"><button class="btn primary" id="quickIdeaBtn">Capture</button></div><div class="sub">Quick capture saves immediately. Add details, opportunity and owner later.</div></div><div class="panel"><div class="panel-head"><h2>All captured ideas</h2><select id="ideaFilter" style="width:150px"><option value="">All statuses</option><option>New</option><option>Evaluating</option><option>Promising</option><option>Converted</option><option>Archived</option></select></div><div class="panel-body idea-list" id="ideaList"></div></div></section>
+  <section class="view" id="view-products"><div class="page-head"><div><div class="eyebrow">Product workspaces</div><h1>Products</h1><div class="sub">Each product has its own owner, team, stage, goals and operating context.</div></div><button class="btn primary" data-action="new-product">＋ Create product</button></div><div class="grid cards-3" id="productCards"></div></section>
+  <section class="view" id="view-roadmaps"><div class="page-head"><div><div class="eyebrow">Direction & milestones</div><h1>Roadmaps</h1><div class="sub">Track the outcomes that move each product forward.</div></div><button class="btn primary" data-action="new-roadmap">＋ Add milestone</button></div><div class="panel"><div class="panel-head"><h2>Milestone tracker</h2><span class="sub">Target dates are editable</span></div><div class="table-wrap" id="roadmapTable"></div></div></section>
+  <section class="view" id="view-work"><div class="page-head"><div><div class="eyebrow">Execution layer</div><h1>Work board</h1><div class="sub">Tasks, owners and delivery status across your portfolio.</div></div><button class="btn primary" data-action="new-task">＋ New task</button></div><div class="kanban" id="kanban"></div></section>
+  <section class="view" id="view-discussions"><div class="page-head"><div><div class="eyebrow">Team communication</div><h1>Discussions</h1><div class="sub">Product conversations, decisions in context and team handoffs.</div></div><span class="status info">Local workspace</span></div><div class="grid cols-main"><div class="panel" tabindex="0"><div class="panel-head"><div><h2>Portfolio room</h2><div class="sub">General updates and cross-product coordination</div></div><span class="status good">Active</span></div><div class="panel-body" id="chatMessages" style="display:grid;gap:10px;min-height:280px;max-height:440px;overflow:auto"></div><div style="padding:12px;border-top:1px solid var(--line);display:flex;gap:8px"><input class="field" id="chatInput" placeholder="Write an update or ask the team…" aria-label="Write a discussion message"><button class="btn primary" id="sendChat">Send</button></div></div><div class="panel"><div class="panel-head"><h2>Communication rules</h2></div><div class="panel-body attention-list"><div class="attention-item"><div class="item-copy"><b>Keep decisions traceable</b><small>Promote important outcomes into the decision register.</small></div></div><div class="attention-item"><div class="item-copy"><b>Discuss in product context</b><small>Use product-specific rooms as teams grow.</small></div></div><div class="attention-item"><div class="item-copy"><b>Escalate blockers clearly</b><small>Include owner, impact and the decision needed.</small></div></div><p class="sub">This starter discussion room is local to this browser. It is not a real-time multi-user chat service.</p></div></div></div></section>
+  <section class="view" id="view-people"><div class="page-head"><div><div class="eyebrow">Organization directory</div><h1>People & teams</h1><div class="sub">Map accountability, skills, capacity and team ownership.</div></div><button class="btn primary" data-action="new-person">＋ Add person</button></div><div class="grid cols-main"><div class="panel"><div class="panel-head"><h2>People directory</h2><span class="sub">Illustrative starter records</span></div><div class="panel-body" id="peopleList"></div></div><div class="panel"><div class="panel-head"><h2>Team principles</h2></div><div class="panel-body"><div class="attention-list"><div class="attention-item"><div class="item-copy"><b>One accountable product lead</b><small>Every product has a named owner.</small></div></div><div class="attention-item"><div class="item-copy"><b>Delegated authority</b><small>Leads manage routine delivery within approved limits.</small></div></div><div class="attention-item"><div class="item-copy"><b>Shared specialist pool</b><small>People can support multiple teams with capacity visibility.</small></div></div><div class="attention-item"><div class="item-copy"><b>Founder escalation</b><small>Strategy, budget exceptions and critical risks come to you.</small></div></div></div></div></div></div></section>
+  <section class="view" id="view-finance"><div class="page-head"><div><div class="eyebrow">Resource stewardship</div><h1>Finance</h1><div class="sub">Track planned budgets, committed costs and actual spend per product.</div></div><button class="btn primary" data-action="new-budget">＋ Add budget</button></div><div class="grid metrics" id="financeMetrics"></div><div class="panel"><div class="panel-head"><h2>Product budgets</h2><span class="sub">Currency: USD · editable sample figures</span></div><div class="table-wrap" id="financeTable"></div></div></section>
+  <section class="view" id="view-decisions"><div class="page-head"><div><div class="eyebrow">Governance & approvals</div><h1>Decisions</h1><div class="sub">Keep decision ownership, rationale, evidence and approval history visible.</div></div><button class="btn primary" data-action="new-decision">＋ Record decision</button></div><div class="panel"><div class="panel-head"><h2>Decision register</h2></div><div class="panel-body idea-list" id="decisionList"></div></div></section>
+  <section class="view" id="view-risks"><div class="page-head"><div><div class="eyebrow">Risk & issue control</div><h1>Risks</h1><div class="sub">Identify threats early, assign mitigation and track residual exposure.</div></div><button class="btn primary" data-action="new-risk">＋ Log risk</button></div><div class="panel"><div class="panel-head"><h2>Risk register</h2></div><div class="table-wrap" id="riskTable"></div></div></section>
+  <section class="view" id="view-activity"><div class="page-head"><div><div class="eyebrow">Traceability</div><h1>Activity log</h1><div class="sub">A chronological record of changes made in this browser.</div></div><button class="btn" id="exportActivity">Export log ↓</button></div><div class="panel"><div class="panel-body activity-list" id="activityList"></div></div></section>
+  <section class="view" id="view-settings"><div class="page-head"><div><div class="eyebrow">Workspace preferences</div><h1>Settings</h1><div class="sub">Configure your local workspace and data handling.</div></div></div><div class="grid cards-2"><div class="panel"><div class="panel-head"><h2>Appearance & behaviour</h2></div><div class="panel-body"><div class="people-row"><div class="item-copy"><b>Compact density</b><small>Reduce spacing for high-density work.</small></div><input type="checkbox" class="toggle" id="compactToggle"></div><div class="people-row"><div class="item-copy"><b>Motion effects</b><small>Use subtle hover and transition feedback.</small></div><input type="checkbox" class="toggle" id="motionToggle" checked></div><div class="people-row"><div class="item-copy"><b>Confirm destructive actions</b><small>Ask before deleting records.</small></div><input type="checkbox" class="toggle" id="confirmToggle" checked></div></div></div><div class="panel"><div class="panel-head"><h2>Data & portability</h2></div><div class="panel-body"><p class="sub">This starter edition stores data in this browser using localStorage. It does not yet synchronize across devices or users.</p><div class="actions"><button class="btn primary" id="settingsExport">Export all data</button><button class="btn" id="settingsImport">Import backup</button><button class="btn danger" id="resetData">Reset sample data</button></div><p class="sub" style="margin-top:14px">For multi-user operation, add authentication, a shared database, access control, audit retention and automated backups before onboarding a team.</p></div></div></div></section>
+ </div>
+</main>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Create record</h2><button class="icon-btn" id="closeModal">×</button></div><form id="recordForm"><div class="modal-body" id="modalFields"></div><div class="modal-foot"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Save record</button></div></form></div></div>
+<div class="command" id="command"><div class="command-box"><input id="commandInput" placeholder="Search pages and actions…"><div class="command-items" id="commandItems"></div></div></div>
+<div class="toast" id="toast"></div><input type="file" id="fileInput" accept="application/json" hidden>
+<script>
+const KEY="northstar_ppms_v1";
+const seed={
+ products:[
+  {id:"p1",name:"Dev Space",category:"Developer ecosystem",stage:"Definition",status:"On track",progress:28,owner:"Celestial",budget:0,spent:0,description:"An integrated developer workspace for projects, tools, collaboration and engineering governance."},
+  {id:"p2",name:"Business–Customer Marketplace",category:"Commerce platform",stage:"Discovery",status:"On track",progress:15,owner:"Unassigned",budget:0,spent:0,description:"Connect customers, local businesses and suppliers through discovery and demand matching."},
+  {id:"p3",name:"Selah",category:"Creator & church media",stage:"Discovery",status:"Needs attention",progress:18,owner:"Unassigned",budget:0,spent:0,description:"A platform for livestreamers and social content teams, with church-media workflows to validate."},
+  {id:"p4",name:"Developer Academy",category:"Education",stage:"Prototype",status:"On track",progress:42,owner:"Celestial",budget:0,spent:0,description:"A practical programming academy covering multiple languages and project-based learning."},
+  {id:"p5",name:"Developer Community App",category:"Collaboration",stage:"Discovery",status:"On track",progress:12,owner:"Unassigned",budget:0,spent:0,description:"A developer-first community and messaging app with nested groups and task capabilities."},
+  {id:"p6",name:"Celestial AI",category:"Personal AI",stage:"Architecture",status:"On track",progress:25,owner:"Celestial",budget:0,spent:0,description:"An offline-first, hybrid personal assistant with memory and voice interaction."},
+  {id:"p7",name:"Intelligent Worship Presentation",category:"Church technology",stage:"Idea",status:"On track",progress:5,owner:"Unassigned",budget:0,spent:0,description:"AI suggests songs and lyrics during worship; a human operator approves before projection."},
+  {id:"p8",name:"University Academic OS",category:"Education",stage:"Discovery",status:"On track",progress:10,owner:"Unassigned",budget:0,spent:0,description:"Academic planning, deadlines, structured study and university workflow support."}
+ ],
+ ideas:[
+  {id:"i1",title:"Cross-product talent exchange",detail:"Shared specialist pool with workload and skill visibility.",status:"Evaluating",date:"Today"},
+  {id:"i2",title:"AI meeting memory for product teams",detail:"Decisions, action items and context retained across meetings.",status:"New",date:"Today"},
+  {id:"i3",title:"Church volunteer scheduling",detail:"Coordinate volunteer rotations and availability.",status:"New",date:"Yesterday"}
+ ],
+ tasks:[
+  {id:"t1",title:"Define Dev Space MVP boundaries",product:"Dev Space",owner:"Celestial",status:"In progress",due:"2026-12-05"},
+  {id:"t2",title:"Interview marketplace customers",product:"Business–Customer Marketplace",owner:"Unassigned",status:"Todo",due:"2026-12-08"},
+  {id:"t3",title:"Audit Academy learning paths",product:"Developer Academy",owner:"Celestial",status:"Review",due:"2026-12-02"},
+  {id:"t4",title:"Map Selah creator workflows",product:"Selah",owner:"Unassigned",status:"Todo",due:"2026-12-10"}
+ ],
+ people:[{id:"u1",name:"Celestial Arc",role:"Founder / Group Director",team:"Group leadership",skills:"Product strategy, software engineering",capacity:"Core"},{id:"u2",name:"Product Lead (vacant)",role:"Product Lead",team:"To be assigned",skills:"Product delivery, leadership",capacity:"Open role"},{id:"u3",name:"Engineering Lead (vacant)",role:"Engineering Lead",team:"Shared engineering",skills:"Architecture, delivery, quality",capacity:"Open role"}],
+ decisions:[{id:"d1",title:"Use a staged portfolio model",product:"Group-wide",status:"Approved",owner:"Celestial",date:"2026-11-30",rationale:"Validate and fund a small number of products before scaling teams."}],
+ risks:[{id:"r1",title:"Portfolio fragmentation and founder bottleneck",product:"Group-wide",severity:"High",owner:"Celestial",mitigation:"Appoint accountable product leads and establish clear delegated authority.",status:"Open"},{id:"r2",title:"Building before validating demand",product:"Marketplace",severity:"High",owner:"Unassigned",mitigation:"Conduct customer discovery and competitor analysis before implementation.",status:"Open"}],
+ milestones:[{id:"m1",title:"Dev Space scope baseline",product:"Dev Space",date:"2026-12-12",status:"Planned"},{id:"m2",title:"Marketplace customer discovery",product:"Business–Customer Marketplace",date:"2026-12-19",status:"Planned"},{id:"m3",title:"Academy prototype review",product:"Developer Academy",date:"2026-12-08",status:"In progress"}],
+ activity:[{id:"a1",text:"Workspace initialized with starter portfolio records",when:new Date().toISOString()},{id:"a2",text:"Portfolio structure prepared for product ownership and delegation",when:new Date().toISOString()}],
+ budgets:[]
+};
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch{return structuredClone(seed)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function log(text){db.activity.unshift({id:uid(),text,when:new Date().toISOString()});db.activity=db.activity.slice(0,100);save()}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function statusClass(s){return s==="On track"||s==="Approved"||s==="Done"?"good":s==="Needs attention"||s==="In progress"||s==="Review"?"warn":s==="At risk"||s==="High"?"risk":s==="Evaluating"||s==="Promising"?"purple":"info"}
+function badge(s){return `<span class="status ${statusClass(s)}">${esc(s)}</span>`}
+function goto(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));document.getElementById("crumb").textContent=({overview:"Overview",portfolio:"Portfolio",ideas:"Idea inbox",products:"Products",roadmaps:"Roadmaps",work:"Work board",discussions:"Discussions",people:"People & teams",finance:"Finance",decisions:"Decisions",risks:"Risks",activity:"Activity log",settings:"Settings"})[view]||view;document.getElementById("sidebar").classList.remove("open");document.getElementById("mobileOverlay").classList.remove("show");render()}
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(b)goto(b.dataset.view)});
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>goto(b.dataset.goto)));
+document.getElementById("hamburger").onclick=()=>{document.getElementById("sidebar").classList.toggle("open");document.getElementById("mobileOverlay").classList.toggle("show")};
+document.getElementById("mobileOverlay").onclick=()=>{document.getElementById("sidebar").classList.remove("open");document.getElementById("mobileOverlay").classList.remove("show")};
+function render(){
+ const p=db.products,i=db.ideas,t=db.tasks;
+ document.getElementById("metrics").innerHTML=[
+  ["Active products",p.filter(x=>!["Paused","Live"].includes(x.stage)).length,"Portfolio units", "var(--blue)"],
+  ["Ideas captured",i.length,"In the idea inbox","var(--violet)"],
+  ["Open tasks",t.filter(x=>x.status!=="Done").length,"Across all products","var(--cyan)"],
+  ["People & roles",db.people.length,"Including open roles","var(--green)"],
+  ["Awaiting decisions",db.decisions.filter(x=>x.status==="Pending").length,"Founder review queue","var(--amber)"]
+ ].map(x=>`<div class="panel metric" style="--glow:${x[3]}"><div class="metric-label">${x[0]}</div><div class="metric-value">${x[1]}</div><div class="metric-foot">${x[2]}</div></div>`).join("");
+ document.getElementById("portfolioMetrics").innerHTML=document.getElementById("metrics").innerHTML;
+ const rows=p.map(x=>`<tr data-open-product="${x.id}"><td><div class="product-cell"><div class="product-icon">${esc(x.name.slice(0,1))}</div><div><b>${esc(x.name)}</b><small>${esc(x.category)}</small></div></div></td><td>${esc(x.stage)}</td><td>${badge(x.status)}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress"><span style="width:${x.progress}%"></span></div><small>${x.progress}%</small></div></td><td>${esc(x.owner)}</td></tr>`).join("");
+ const table=`<table class="table"><thead><tr><th>PRODUCT</th><th>STAGE</th><th>HEALTH</th><th>PROGRESS</th><th>OWNER</th></tr></thead><tbody>${rows}</tbody></table>`;
+ document.getElementById("portfolioTable").innerHTML=table;document.getElementById("allProducts").innerHTML=table;
+ document.getElementById("attentionCount").textContent=db.decisions.filter(x=>x.status==="Pending").length+" pending";
+ const att=db.decisions.filter(x=>x.status==="Pending").slice(0,3).map(x=>`<div class="attention-item"><div class="item-copy"><b>${esc(x.title)}</b><small>${esc(x.product)} · ${esc(x.owner)}</small></div>${badge("Review")}</div>`).join("")||`<div class="empty">No decisions waiting for approval.</div>`;
+ document.getElementById("attentionList").innerHTML=att;
+ document.getElementById("recentIdeas").innerHTML=i.slice(0,3).map(x=>`<div class="idea-item"><div class="item-copy"><b>${esc(x.title)}</b><small>${esc(x.date||"Recently captured")}</small></div>${badge(x.status)}</div>`).join("")||`<div class="empty">Your next idea starts here.</div>`;
+ document.getElementById("recentActivity").innerHTML=db.activity.slice(0,4).map(x=>`<div class="activity-item"><span class="activity-dot"></span><div class="item-copy" style="flex:1"><b>${esc(x.text)}</b><small>${new Date(x.when).toLocaleString()}</small></div></div>`).join("");
+ document.getElementById("productCards").innerHTML=p.map(x=>`<article class="panel product-card" data-open-product="${x.id}"><div class="product-top"><div class="product-title"><div class="product-icon">${esc(x.name.slice(0,1))}</div><b>${esc(x.name)}</b></div>${badge(x.status)}</div><div class="sub">${esc(x.category)} · ${esc(x.stage)}</div><p>${esc(x.description)}</p><div class="product-meta"><span>Owner: ${esc(x.owner)}</span><b>${x.progress}%</b></div><div class="progress-line"><span style="width:${x.progress}%"></span></div></article>`).join("");
+ document.getElementById("ideaList").innerHTML=i.map(x=>`<div class="idea-item"><div class="item-copy"><b>${esc(x.title)}</b><small>${esc(x.detail||"No additional details")} · ${esc(x.date||"")}</small></div><select data-idea-status="${x.id}" style="width:125px"><option ${x.status==="New"?"selected":""}>New</option><option ${x.status==="Evaluating"?"selected":""}>Evaluating</option><option ${x.status==="Promising"?"selected":""}>Promising</option><option ${x.status==="Converted"?"selected":""}>Converted</option><option ${x.status==="Archived"?"selected":""}>Archived</option></select></div>`).join("")||`<div class="empty">No ideas yet. Capture your first one above.</div>`;
+ document.getElementById("roadmapTable").innerHTML=`<table class="table"><thead><tr><th>MILESTONE</th><th>PRODUCT</th><th>TARGET DATE</th><th>STATUS</th></tr></thead><tbody>${db.milestones.map(x=>`<tr><td><b>${esc(x.title)}</b></td><td>${esc(x.product)}</td><td>${esc(x.date)}</td><td>${badge(x.status)}</td></tr>`).join("")}</tbody></table>`;
+ const cols=["Todo","In progress","Review","Done"];document.getElementById("kanban").innerHTML=cols.map(c=>`<div class="kanban-col"><div class="kanban-head">${c}<span class="sub">${t.filter(x=>x.status===c).length}</span></div>${t.filter(x=>x.status===c).map(x=>`<div class="task"><b>${esc(x.title)}</b><small>${esc(x.product)} · ${esc(x.owner)}</small><div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><small>${esc(x.due||"No due date")}</small><select data-task-status="${x.id}" style="width:100px;padding:5px"><option ${x.status==="Todo"?"selected":""}>Todo</option><option ${x.status==="In progress"?"selected":""}>In progress</option><option ${x.status==="Review"?"selected":""}>Review</option><option ${x.status==="Done"?"selected":""}>Done</option></select></div></div>`).join("")}</div>`).join("");
+ document.getElementById("peopleList").innerHTML=db.people.map(x=>`<div class="people-row"><div class="avatar">${esc(x.name.split(" ").map(z=>z[0]).join("").slice(0,2))}</div><div class="item-copy" style="flex:1"><b>${esc(x.name)}</b><small>${esc(x.role)} · ${esc(x.team)}<br>${esc(x.skills)}</small></div>${badge(x.capacity)}</div>`).join("");
+ const total=db.products.reduce((a,x)=>a+(Number(x.budget)||0),0),spent=db.products.reduce((a,x)=>a+(Number(x.spent)||0),0);
+ document.getElementById("financeMetrics").innerHTML=[["Allocated budget","$"+total.toLocaleString()],["Actual spend","$"+spent.toLocaleString()],["Remaining","$"+Math.max(total-spent,0).toLocaleString()]].map(x=>`<div class="panel metric"><div class="metric-label">${x[0]}</div><div class="metric-value">${x[1]}</div><div class="metric-foot">Enter approved figures to activate tracking</div></div>`).join("");
+ document.getElementById("financeTable").innerHTML=`<table class="table"><thead><tr><th>PRODUCT</th><th>OWNER</th><th>BUDGET</th><th>SPENT</th><th>REMAINING</th></tr></thead><tbody>${p.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.owner)}</td><td>$${Number(x.budget||0).toLocaleString()}</td><td>$${Number(x.spent||0).toLocaleString()}</td><td>$${Math.max(Number(x.budget||0)-Number(x.spent||0),0).toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
+ document.getElementById("decisionList").innerHTML=db.decisions.map(x=>`<div class="idea-item"><div class="item-copy"><b>${esc(x.title)}</b><small>${esc(x.product)} · ${esc(x.rationale||"")} · ${esc(x.date||"")}</small></div><div style="display:flex;gap:7px;align-items:center">${badge(x.status)}${x.status==="Pending"?`<button class="btn" data-approve="${x.id}">Approve</button>`:""}</div></div>`).join("");
+ document.getElementById("riskTable").innerHTML=`<table class="table"><thead><tr><th>RISK</th><th>PRODUCT</th><th>SEVERITY</th><th>MITIGATION</th><th>STATUS</th></tr></thead><tbody>${db.risks.map(x=>`<tr><td><b>${esc(x.title)}</b></td><td>${esc(x.product)}</td><td>${badge(x.severity)}</td><td style="white-space:normal;min-width:240px">${esc(x.mitigation)}</td><td>${badge(x.status)}</td></tr>`).join("")}</tbody></table>`;
+ document.getElementById("chatMessages").innerHTML=(db.messages||[]).map(x=>`<div style="display:flex;gap:9px;align-items:flex-start"><div class="avatar">${esc(x.author.slice(0,2).toUpperCase())}</div><div class="item-copy" style="flex:1;background:#121c27;border:1px solid #263444;border-radius:9px;padding:9px 11px"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(x.author)}</b><small>${new Date(x.when).toLocaleString()}</small></div><div style="font-size:11px;margin-top:4px;color:#c5d2df">${esc(x.text)}</div></div></div>`).join("");
+ document.getElementById("activityList").innerHTML=db.activity.map(x=>`<div class="activity-item"><span class="activity-dot"></span><div class="item-copy" style="flex:1"><b>${esc(x.text)}</b><small>${new Date(x.when).toLocaleString()}</small></div></div>`).join("");
+}
+document.addEventListener("click",e=>{
+ const open=e.target.closest("[data-open-product]");if(open){const p=db.products.find(x=>x.id===open.dataset.openProduct);if(p)showProduct(p)}
+ const action=e.target.closest("[data-action]");if(action)openForm(action.dataset.action);
+ const approve=e.target.closest("[data-approve]");if(approve){const d=db.decisions.find(x=>x.id===approve.dataset.approve);d.status="Approved";log("Approved decision: "+d.title);render();toast("Decision approved")}
+});
+document.addEventListener("change",e=>{
+ if(e.target.dataset.ideaStatus){const x=db.ideas.find(z=>z.id===e.target.dataset.ideaStatus);x.status=e.target.value;log("Updated idea status: "+x.title+" → "+x.status);save();render()}
+ if(e.target.dataset.taskStatus){const x=db.tasks.find(z=>z.id===e.target.dataset.taskStatus);x.status=e.target.value;log("Moved task: "+x.title+" → "+x.status);save();render()}
+ if(e.target.id==="stageFilter"||e.target.id==="productFilter")filterProducts();
+});
+function filterProducts(){const q=(document.getElementById("productFilter").value||"").toLowerCase(),s=document.getElementById("stageFilter").value;document.querySelectorAll("#allProducts tbody tr").forEach((r,i)=>{const p=db.products[i];r.style.display=(!q||(p.name+" "+p.category).toLowerCase().includes(q))&&(!s||p.stage===s)?"":"none"})}
+function showProduct(p){document.getElementById("modalTitle").textContent=p.name+" · Product profile";document.getElementById("modalFields").innerHTML=`<div class="form-row"><div class="form-group full"><label>Product description</label><textarea rows="3" readonly>${esc(p.description)}</textarea></div><div class="form-group"><label>Lifecycle stage</label><input class="field" value="${esc(p.stage)}" readonly></div><div class="form-group"><label>Owner</label><input class="field" value="${esc(p.owner)}" readonly></div><div class="form-group"><label>Progress</label><input class="field" value="${p.progress}%" readonly></div><div class="form-group"><label>Status</label><input class="field" value="${esc(p.status)}" readonly></div></div><p class="sub">Product profile preview. Detailed editable product workspaces are a next iteration.</p>`;document.getElementById("recordForm").onsubmit=e=>{e.preventDefault();closeModal()};document.getElementById("modal").classList.add("open")}
+const fields={
+ "new-idea":{title:"Capture an idea",type:"ideas",items:[["title","Idea title","text",true],["detail","Description / context","textarea"],["status","Status","select",false,["New","Evaluating","Promising"]]]},
+ "new-product":{title:"Create product",type:"products",items:[["name","Product name","text",true],["category","Category","text"],["description","Problem and product description","textarea"],["stage","Lifecycle stage","select",false,["Idea","Discovery","Definition","Design","Prototype","Development","Live","Paused"]],["owner","Product owner","text"],["status","Health status","select",false,["On track","Needs attention","At risk"]]]},
+ "new-task":{title:"Create task",type:"tasks",items:[["title","Task title","text",true],["product","Product","product"],["owner","Owner","text"],["status","Status","select",false,["Todo","In progress","Review","Done"]],["due","Due date","date"]]},
+ "new-person":{title:"Add person or role",type:"people",items:[["name","Name / role","text",true],["role","Role","text"],["team","Team","text"],["skills","Skills","text"],["capacity","Capacity","select",false,["Core","Part-time","Shared","Open role"]]]},
+ "new-decision":{title:"Record a decision",type:"decisions",items:[["title","Decision","text",true],["product","Product / scope","text"],["owner","Decision owner","text"],["rationale","Rationale and evidence","textarea"],["status","Status","select",false,["Pending","Approved","Rejected","Deferred"]]]},
+ "new-risk":{title:"Log a risk",type:"risks",items:[["title","Risk statement","text",true],["product","Affected product","text"],["severity","Severity","select",false,["Low","Medium","High","Critical"]],["owner","Risk owner","text"],["mitigation","Mitigation plan","textarea"],["status","Status","select",false,["Open","Mitigating","Accepted","Closed"]]]},
+ "new-roadmap":{title:"Add milestone",type:"milestones",items:[["title","Milestone","text",true],["product","Product","product"],["date","Target date","date"],["status","Status","select",false,["Planned","In progress","Done","Blocked"]]]},
+ "new-budget":{title:"Set product budget",type:"budgets",items:[["product","Product","product"],["budget","Approved budget (USD)","number"],["spent","Actual spend (USD)","number"]]}
+};
+function openForm(type){const cfg=fields[type];if(!cfg)return;document.getElementById("modalTitle").textContent=cfg.title;document.getElementById("modalFields").innerHTML=`<div class="form-row">${cfg.items.map(([name,label,kind,required,opts])=>`<div class="form-group ${kind==="textarea"?"full":""}"><label>${label}${required?" *":""}</label>${kind==="textarea"?`<textarea name="${name}" rows="3" ${required?"required":""} placeholder="Add useful context…"></textarea>`:kind==="select"?`<select name="${name}">${opts.map(x=>`<option>${x}</option>`).join("")}</select>`:kind==="product"?`<select name="${name}">${db.products.map(x=>`<option>${esc(x.name)}</option>`).join("")}</select>`:`<input class="field" name="${name}" type="${kind}" ${required?"required":""} placeholder="${label}">`}</div>`).join("")}</div>`;document.getElementById("recordForm").onsubmit=ev=>{ev.preventDefault();const data=Object.fromEntries(new FormData(ev.target).entries());data.id=uid();if(cfg.type==="ideas")data.date="Just now";if(cfg.type==="products"){data.progress=0;data.budget=0;data.spent=0}if(cfg.type==="budgets"){const p=db.products.find(x=>x.name===data.product);if(p){p.budget=Number(data.budget);p.spent=Number(data.spent);log("Updated budget for "+p.name)}else db.budgets.push(data)}else{db[cfg.type].unshift(data);log("Created "+cfg.type.slice(0,-1)+": "+(data.title||data.name||data.product))}save();closeModal();render();toast("Saved successfully")};document.getElementById("modal").classList.add("open")}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("closeModal").onclick=closeModal;document.getElementById("cancelModal").onclick=closeModal;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+function sendChat(){const input=document.getElementById("chatInput"),textValue=input.value.trim();if(!textValue)return;db.messages=db.messages||[];db.messages.push({id:uid(),author:"Celestial",text:textValue,when:new Date().toISOString()});log("Posted a message in Portfolio room");save();input.value="";render();toast("Message posted")}
+document.getElementById("sendChat").onclick=sendChat;
+document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendChat()}});
+document.getElementById("quickIdeaBtn").onclick=()=>{const v=document.getElementById("quickIdea").value.trim();if(!v)return;db.ideas.unshift({id:uid(),title:v,detail:"",status:"New",date:"Just now"});log("Captured idea: "+v);save();document.getElementById("quickIdea").value="";render();toast("Idea captured")};
+function toast(s){const el=document.getElementById("toast");el.textContent=s;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
+function download(name,content){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"application/json"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function exportData(){download("northstar-ppms-backup.json",JSON.stringify(db,null,2));toast("Backup exported")}
+function importData(){document.getElementById("fileInput").click()}
+document.getElementById("exportBtn").onclick=exportData;document.getElementById("settingsExport").onclick=exportData;document.getElementById("importBtn").onclick=importData;document.getElementById("settingsImport").onclick=importData;
+document.getElementById("fileInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.products||!d.ideas)throw Error();db=d;save();render();toast("Backup imported")}catch{toast("That backup file could not be read")}e.target.value=""};
+document.getElementById("exportActivity").onclick=()=>download("northstar-activity.json",JSON.stringify(db.activity,null,2));
+document.getElementById("resetData").onclick=()=>{if(confirm("Reset all local data to the starter sample? This cannot be undone unless you exported a backup.")){db=structuredClone(seed);save();render();toast("Sample data restored")}};
+document.getElementById("compactToggle").onchange=e=>document.body.style.setProperty("--radius",e.target.checked?"9px":"13px");
+document.getElementById("motionToggle").onchange=e=>document.body.classList.toggle("no-motion",!e.target.checked);
+document.getElementById("confirmToggle").onchange=e=>window.confirmDeletes=e.target.checked;
+const command=document.getElementById("command"),cmdInput=document.getElementById("commandInput");
+const commands=[["Overview","overview"],["Portfolio","portfolio"],["Idea inbox","ideas"],["Products","products"],["Roadmaps","roadmaps"],["Work board","work"],["Discussions","discussions"],["People & teams","people"],["Finance","finance"],["Decisions","decisions"],["Risks","risks"],["Activity log","activity"],["Settings","settings"]];
+function openCommand(){command.classList.add("open");cmdInput.value="";renderCommands("");cmdInput.focus()}
+function renderCommands(q){document.getElementById("commandItems").innerHTML=commands.filter(x=>x[0].toLowerCase().includes(q.toLowerCase())).map(x=>`<button data-command="${x[1]}">↗ &nbsp;${x[0]}</button>`).join("")}
+document.getElementById("openCommand").onclick=openCommand;cmdInput.oninput=()=>renderCommands(cmdInput.value);
+document.getElementById("commandItems").onclick=e=>{const b=e.target.closest("[data-command]");if(b){command.classList.remove("open");goto(b.dataset.command)}};
+command.onclick=e=>{if(e.target===command)command.classList.remove("open")};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCommand()}if(e.key==="Escape"){command.classList.remove("open");closeModal()}});
+render();
+</script>
+</body></html>
