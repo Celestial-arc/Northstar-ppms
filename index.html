@@ -19,20 +19,21 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 .app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
 .sidebar{height:100vh;position:sticky;top:0;border-right:1px solid var(--line);background:rgba(13,17,23,.94);backdrop-filter:blur(18px);display:flex;flex-direction:column;padding:17px 13px;z-index:30}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px;font-weight:750;letter-spacing:.08em;font-size:12px}
-.brand-mark{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#172d47,#0d1827);border:1px solid #275a91;box-shadow:0 0 20px #1677e833;color:#69b8ff;font-size:17px}
+.brand-mark{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#172d47,#0d1827);border:1px solid #275a91;box-shadow:0 0 20px #1677e833;color:#69b8ff}.brand-mark .icon{width:19px;height:19px;stroke-width:1.7}
 .workspace-label,.nav-label{font-size:9px;letter-spacing:.14em;color:var(--subtle);font-weight:750;padding:11px 10px 7px}
 .nav{display:grid;gap:3px}.nav button{border:1px solid transparent;background:transparent;text-align:left;display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:#9ba9b8;transition:.18s ease;font-size:12px}
 .nav button:hover{background:#17212d;color:var(--text);border-color:#2a3c50}
 .nav button.active{color:#eaf5ff;background:linear-gradient(100deg,#12365c88,#172536);border-color:#2766a2;box-shadow:inset 2px 0 #4aa8ff,0 0 18px #1685ff12}
-.ico{width:17px;text-align:center;color:#8297ad;font-size:15px}.nav button.active .ico{color:#65b5ff}
+.icon{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.icon-defs{position:absolute;width:0;height:0;overflow:hidden}.nav-icon{color:#8297ad}.nav button.active .nav-icon{color:#65b5ff}
 .side-bottom{margin-top:auto}.workspace-card{border:1px solid var(--line);background:linear-gradient(145deg,#172230,#101720);padding:11px;border-radius:10px;margin-top:12px}
 .avatar{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#2764a2,#7a4b91);font-size:10px;font-weight:800;color:white;flex:none}
 .user-row{display:flex;align-items:center;gap:9px}.user-meta{display:grid;gap:1px}.user-meta b{font-size:11px}.user-meta small{color:var(--muted);font-size:10px}
 .main{min-width:0}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 27px;border-bottom:1px solid var(--line);background:rgba(13,17,23,.75);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
 .crumb{color:var(--muted);font-size:11px}.crumb strong{color:var(--text);font-weight:650}
-.top-actions{display:flex;align-items:center;gap:9px}.search-trigger{width:min(310px,30vw);display:flex;justify-content:space-between;align-items:center;background:#111923;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#8192a5;text-align:left;font-size:11px}
+.top-actions{display:flex;align-items:center;gap:9px}.search-trigger{width:min(310px,30vw);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#111923;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#8192a5;text-align:left;font-size:11px}.search-label{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}.search-label-text{overflow:hidden;text-overflow:ellipsis}
 kbd{font-family:ui-monospace,monospace;border:1px solid #3a4858;border-radius:4px;padding:1px 5px;color:#a9b6c5;background:#17212d;font-size:9px}
 .icon-btn,.hamburger{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:#121b25;color:#a9b9c9}
+.icon-btn .icon,.hamburger .icon{width:16px;height:16px}
 .icon-btn:hover,.hamburger:hover{border-color:#3c82c2;color:white;box-shadow:0 0 13px #1685ff25}
 .hamburger{display:none}
 .content{max-width:1600px;margin:auto;padding:26px 28px 60px}
@@ -66,7 +67,7 @@ h1{font-size:22px;letter-spacing:-.035em;margin:0 0 5px;font-weight:700}h2{font-
 .idea-capture{display:flex;gap:8px;margin-bottom:14px}.idea-capture input{flex:1}
 .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #34475a;border-radius:10px}
 .progress-line{height:6px;border-radius:8px;background:#263443;overflow:hidden}.progress-line span{display:block;height:100%;background:linear-gradient(90deg,#1879e4,#63c5ec)}
-.kanban{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:10px;overflow:auto;padding-bottom:5px}.kanban-col{background:#111a24;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:260px}.kanban-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:10px;font-weight:700}.task{background:#192431;border:1px solid #2b3a4b;border-radius:8px;padding:10px;margin-bottom:7px}.task b{font-size:10px;display:block;margin-bottom:6px}.task small{color:var(--muted);font-size:9px}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:10px;overflow:auto;padding-bottom:5px}.kanban-col{background:#111a24;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:260px}.kanban-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:10px;font-weight:700}.task{min-width:0;background:#192431;border:1px solid #2b3a4b;border-radius:8px;padding:10px;margin-bottom:7px}.task b{font-size:10px;display:block;margin-bottom:6px;overflow-wrap:anywhere}.task small{color:var(--muted);font-size:9px;overflow-wrap:anywhere}.task-deadline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.task-deadline .status{max-width:100%;white-space:normal}.task-controls{display:grid;gap:7px;margin-top:8px}.task-status-select{width:100%;min-width:0;padding:6px 8px}.task-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.task-icon-btn{width:100%;min-width:0;height:31px;padding:0;display:grid;place-items:center;border:1px solid #314458;border-radius:7px;background:#121c27;color:#91a6bb;transition:.18s}.task-icon-btn:hover{border-color:#478ed0;background:#172a3d;color:#dff1ff}.task-icon-btn.danger:hover{border-color:#88404c;color:#ff9aa3}.task-icon-btn .icon{width:15px;height:15px}
 .people-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #263342}.people-row:last-child{border:0}
 .toggle{appearance:none;width:34px;height:19px;border-radius:20px;background:#344353;position:relative;cursor:pointer;transition:.2s;vertical-align:middle}.toggle:before{content:"";position:absolute;width:13px;height:13px;left:3px;top:3px;background:#c5d1dd;border-radius:50%;transition:.2s}.toggle:checked{background:#1677e8}.toggle:checked:before{left:18px;background:white}
 .modal-backdrop{position:fixed;inset:0;background:#03070dcc;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#182431,#0f1721);border:1px solid #3a526b;border-radius:15px;box-shadow:0 24px 80px #0009,0 0 35px #1685ff15}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}.modal-body{padding:17px 18px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:13px 18px;border-top:1px solid var(--line)}
@@ -74,29 +75,52 @@ h1{font-size:22px;letter-spacing:-.035em;margin:0 0 5px;font-weight:700}h2{font-
 .command{position:fixed;inset:0;background:#03070dcc;backdrop-filter:blur(8px);z-index:120;display:none;align-items:flex-start;justify-content:center;padding:14vh 16px}.command.open{display:flex}.command-box{width:min(560px,100%);background:#111b27;border:1px solid #426b91;border-radius:12px;box-shadow:0 20px 70px #0009;overflow:hidden}.command-box input{width:100%;padding:16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:white;outline:0}.command-items{padding:7px;display:grid;gap:3px}.command-items button{text-align:left;border:0;background:transparent;padding:10px;border-radius:7px;color:#c5d2df;font-size:11px}.command-items button:hover{background:#1b2b3c}
 .mobile-overlay{display:none}
 @media(max-width:1100px){.metrics{grid-template-columns:repeat(3,1fr)}.cols-main{grid-template-columns:1fr}.cards-3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-270px;width:244px;transition:left .22s ease;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:25}.hamburger{display:grid}.topbar{padding:0 14px;height:54px}.search-trigger{width:auto;min-width:38px;padding:7px}.search-trigger span{display:none}.content{padding:20px 14px 44px}.page-head{display:block}.page-head .actions{margin-top:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:11px}.metric-value{font-size:22px}.split-two,.cards-2,.cards-3{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.full{grid-column:auto}.idea-capture{flex-direction:column}.top-actions{gap:6px}.crumb{font-size:10px}.hide-mobile{display:none}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-270px;width:244px;transition:left .22s ease;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:25}.hamburger{display:grid}.topbar{padding:0 14px;height:54px}.search-trigger{width:34px;min-width:34px;justify-content:center;padding:7px}.search-label-text,.search-trigger kbd{display:none}.content{padding:20px 14px 44px}.page-head{display:block}.page-head .actions{margin-top:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:11px}.metric-value{font-size:22px}.split-two,.cards-2,.cards-3{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.full{grid-column:auto}.idea-capture{flex-direction:column}.top-actions{gap:6px}.crumb{font-size:10px}.hide-mobile{display:none}}
 @media(min-width:761px) and (max-width:1250px){.app{grid-template-columns:210px minmax(0,1fr)}.sidebar{width:210px}.content{padding:22px 18px}.metrics{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.2 5.3L20 10l-4.4 3.8 1.2 5.8L12 16.7l-4.8 2.9 1.2-5.8L4 10l5.8-1.7L12 3Z"/><path d="m19 3 .6 1.4L21 5l-1.4.6L19 7l-.6-1.4L17 5l1.4-.6L19 3Z"/></symbol>
+ <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></symbol>
+ <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+ <symbol id="icon-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.3 1.6-1.5 3h-4c-.2-1.4-.6-2.3-1.5-3Z"/><path d="M12 2v1M3.5 5.5l.8.8M20.5 5.5l-.8.8"/></symbol>
+ <symbol id="icon-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Z"/><path d="m3.5 8.5 8.5 5 8.5-5M12 13.5V22M7.5 5.5l9 5"/></symbol>
+ <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></symbol>
+ <symbol id="icon-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="4" width="5" height="16" rx="1.5"/><path d="M4.5 8h2M11 8h2M17.5 8h2"/></symbol>
+ <symbol id="icon-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2 1.2-4.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+ <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 3.2a4 4 0 0 1 0 7.6M21 21v-2a4 4 0 0 0-3-3.9"/></symbol>
+ <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m3 7 6-3 6 6 6-5"/></symbol>
+ <symbol id="icon-check" viewBox="0 0 24 24"><path d="M8 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-3"/><path d="M8 3h8v4H8zM7 13l3 3 7-7"/></symbol>
+ <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v5M12 17h.01"/></symbol>
+ <symbol id="icon-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+ <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></symbol>
+ <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+ <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></symbol>
+ <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4 4 16.5Z"/><path d="m14.5 6 3.5 3.5"/></symbol>
+ <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+ <symbol id="icon-archive" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM3 4h18v3H3zM10 11h4"/></symbol>
+</svg>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">✦</div><span>NORTHSTAR <span style="color:#6baeff">/ PPMS</span></span></div>
+ <div class="brand"><div class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg></div><span>NORTHSTAR <span style="color:#6baeff">/ PPMS</span></span></div>
  <div class="workspace-label">WORKSPACE</div>
  <nav class="nav" id="nav">
-  <button class="active" data-view="overview"><span class="ico">⌂</span>Overview</button>
-  <button data-view="portfolio"><span class="ico">◈</span>Portfolio</button>
-  <button data-view="ideas"><span class="ico">✧</span>Idea inbox</button>
-  <button data-view="products"><span class="ico">▣</span>Products</button>
-  <button data-view="roadmaps"><span class="ico">◫</span>Roadmaps</button>
-  <button data-view="work"><span class="ico">☷</span>Work board</button>
-  <button data-view="discussions"><span class="ico">◌</span>Discussions</button>
-  <button data-view="people"><span class="ico">♙</span>People & teams</button>
-  <button data-view="finance"><span class="ico">◷</span>Finance</button>
-  <button data-view="decisions"><span class="ico">◇</span>Decisions</button>
-  <button data-view="risks"><span class="ico">⚑</span>Risks</button>
-  <button data-view="activity"><span class="ico">⌁</span>Activity log</button>
-  <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+  <button class="active" data-view="overview"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-home"></use></svg>Overview</button>
+  <button data-view="portfolio"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-layers"></use></svg>Portfolio</button>
+  <button data-view="ideas"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-bulb"></use></svg>Idea inbox</button>
+  <button data-view="products"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-box"></use></svg>Products</button>
+  <button data-view="roadmaps"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-map"></use></svg>Roadmaps</button>
+  <button data-view="work"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-columns"></use></svg>Work board</button>
+  <button data-view="discussions"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-message"></use></svg>Discussions</button>
+  <button data-view="people"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-users"></use></svg>People & teams</button>
+  <button data-view="finance"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-chart"></use></svg>Finance</button>
+  <button data-view="decisions"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-check"></use></svg>Decisions</button>
+  <button data-view="risks"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-shield"></use></svg>Risks</button>
+  <button data-view="activity"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-activity"></use></svg>Activity log</button>
+  <button data-view="settings"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-settings"></use></svg>Settings</button>
  </nav>
  <div class="side-bottom">
   <div class="workspace-label">CURRENT WORKSPACE</div>
@@ -107,11 +131,11 @@ h1{font-size:22px;letter-spacing:-.035em;margin:0 0 5px;font-weight:700}h2{font-
 <div class="mobile-overlay" id="mobileOverlay"></div>
 <main class="main">
  <header class="topbar">
-  <div style="display:flex;align-items:center;gap:10px"><button class="hamburger" id="hamburger">☰</button><div class="crumb">Workspace <span style="color:#526477">/</span> <strong id="crumb">Overview</strong></div></div>
+  <div style="display:flex;align-items:center;gap:10px"><button class="hamburger" id="hamburger" aria-label="Open navigation"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button><div class="crumb">Workspace <span style="color:#526477">/</span> <strong id="crumb">Overview</strong></div></div>
   <div class="top-actions">
-   <button class="search-trigger" id="openCommand"><span>⌕ &nbsp;Search or jump to…</span><kbd>Ctrl K</kbd></button>
-   <button class="icon-btn" id="exportBtn" title="Export data">⇩</button>
-   <button class="icon-btn" id="importBtn" title="Import data">⇧</button>
+    <button class="search-trigger" id="openCommand" aria-label="Search or jump to"><span class="search-label"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span class="search-label-text">Search or jump to…</span></span><kbd>Ctrl K</kbd></button>
+    <button class="icon-btn" id="exportBtn" title="Export data" aria-label="Export data"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></button>
+    <button class="icon-btn" id="importBtn" title="Import data" aria-label="Import data"><svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg></button>
    <div class="avatar">CA</div>
   </div>
  </header>
@@ -270,7 +294,7 @@ function render(){
  const visibleIdeas=i.filter(x=>!ideaStatus||x.status===ideaStatus);
  document.getElementById("ideaList").innerHTML=visibleIdeas.map(x=>`<div class="idea-item"><div class="item-copy"><b>${esc(x.title)}</b><small>${esc(x.detail||"No additional details")} · ${esc(x.date||"")}</small></div><select data-idea-status="${x.id}" style="width:125px"><option ${x.status==="New"?"selected":""}>New</option><option ${x.status==="Evaluating"?"selected":""}>Evaluating</option><option ${x.status==="Promising"?"selected":""}>Promising</option><option ${x.status==="Converted"?"selected":""}>Converted</option><option ${x.status==="Archived"?"selected":""}>Archived</option></select>${lifecycleActions("ideas",x)}</div>`).join("")||`<div class="empty">No ideas match this filter.</div>`;
  document.getElementById("roadmapTable").innerHTML=`<table class="table"><thead><tr><th>MILESTONE</th><th>PRODUCT</th><th>TARGET DATE</th><th>STATUS</th><th>TIMING</th><th>ACTIONS</th></tr></thead><tbody>${db.milestones.map(x=>`<tr><td><b>${esc(x.title)}</b></td><td>${esc(x.product)}</td><td>${esc(x.date)}</td><td>${badge(x.status)}</td><td><span class="status ${deadlineState(x.date,x.status).cls}">${deadlineState(x.date,x.status).label}</span></td><td>${lifecycleActions("milestones",x)}</td></tr>`).join("")}</tbody></table>`;
- const cols=["Todo","In progress","Review","Done"];document.getElementById("kanban").innerHTML=cols.map(c=>`<div class="kanban-col"><div class="kanban-head">${c}<span class="sub">${t.filter(x=>x.status===c).length}</span></div>${t.filter(x=>x.status===c).map(x=>`<div class="task"><b>${esc(x.title)}</b><small>${esc(x.product)} · ${esc(x.owner)}</small><div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><small>${esc(x.due||"No due date")}</small>${x.due?`<span class="status ${deadlineState(x.due,x.status).cls}">${deadlineState(x.due,x.status).label}</span>`:""}<select data-task-status="${x.id}" style="width:100px;padding:5px"><option ${x.status==="Todo"?"selected":""}>Todo</option><option ${x.status==="In progress"?"selected":""}>In progress</option><option ${x.status==="Review"?"selected":""}>Review</option><option ${x.status==="Done"?"selected":""}>Done</option></select>${lifecycleActions("tasks",x)}</div></div>`).join("")}</div>`).join("");
+  const cols=["Todo","In progress","Review","Done"];document.getElementById("kanban").innerHTML=cols.map(c=>`<div class="kanban-col"><div class="kanban-head">${c}<span class="sub">${t.filter(x=>x.status===c).length}</span></div>${t.filter(x=>x.status===c).map(x=>`<div class="task"><b>${esc(x.title)}</b><small>${esc(x.product)} · ${esc(x.owner)}</small><div class="task-deadline"><small>${esc(x.due||"No due date")}</small>${x.due?`<span class="status ${deadlineState(x.due,x.status).cls}">${deadlineState(x.due,x.status).label}</span>`:""}</div><div class="task-controls"><select class="task-status-select" data-task-status="${esc(x.id)}" aria-label="Status for ${esc(x.title)}"><option ${x.status==="Todo"?"selected":""}>Todo</option><option ${x.status==="In progress"?"selected":""}>In progress</option><option ${x.status==="Review"?"selected":""}>Review</option><option ${x.status==="Done"?"selected":""}>Done</option></select><div class="task-actions"><button class="task-icon-btn" type="button" data-edit="tasks" data-id="${esc(x.id)}" title="Edit task" aria-label="Edit task"><svg class="icon" aria-hidden="true"><use href="#icon-edit"></use></svg></button><button class="task-icon-btn" type="button" data-duplicate="tasks" data-id="${esc(x.id)}" title="Duplicate task" aria-label="Duplicate task"><svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg></button><button class="task-icon-btn danger" type="button" data-archive="tasks" data-id="${esc(x.id)}" title="Archive task" aria-label="Archive task"><svg class="icon" aria-hidden="true"><use href="#icon-archive"></use></svg></button></div></div></div>`).join("")}</div>`).join("");
  document.getElementById("peopleList").innerHTML=db.people.map(x=>`<div class="people-row"><div class="avatar">${esc(x.name.split(" ").map(z=>z[0]).join("").slice(0,2))}</div><div class="item-copy" style="flex:1"><b>${esc(x.name)}</b><small>${esc(x.role)} · ${esc(x.team)}<br>${esc(x.skills)}</small></div>${badge(x.capacity)}${lifecycleActions("people",x)}</div>`).join("");
  const total=db.products.reduce((a,x)=>a+(Number(x.budget)||0),0),spent=db.products.reduce((a,x)=>a+(Number(x.spent)||0),0);
  document.getElementById("financeMetrics").innerHTML=[["Allocated budget","$"+total.toLocaleString()],["Actual spend","$"+spent.toLocaleString()],["Remaining","$"+Math.max(total-spent,0).toLocaleString()]].map(x=>`<div class="panel metric"><div class="metric-label">${x[0]}</div><div class="metric-value">${x[1]}</div><div class="metric-foot">Enter approved figures to activate tracking</div></div>`).join("");
